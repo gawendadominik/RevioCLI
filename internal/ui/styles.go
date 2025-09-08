@@ -105,16 +105,16 @@ func ShowTable(headers []string, rows [][]string) {
 		return
 	}
 
-	// Style kolumn z paddingami
+	// Style kolumn z paddingami (2 kolumny - STATUS i FILE)
 	statusStyle := lipgloss.NewStyle().
-		Width(15). // Zwiększona szerokość żeby zmieścić 2 spacje + tekst
+		Width(15).
 		Align(lipgloss.Left).
-		PaddingLeft(2) // 2 spacje od lewej
+		PaddingLeft(2)
 	
 	fileStyle := lipgloss.NewStyle().
 		Width(40).
 		Align(lipgloss.Left).
-		Foreground(lipgloss.Color("#CCCCCC")) // Delikatnie przyciemniony kolor dla plików
+		Foreground(lipgloss.Color("#CCCCCC"))
 
 	// Nagłówki - pogrubione i białe
 	header := lipgloss.JoinHorizontal(
@@ -123,7 +123,7 @@ func ShowTable(headers []string, rows [][]string) {
 		fileStyle.Bold(true).Foreground(lipgloss.Color("#FFFFFF")).Render("FILE"),
 	)
 
-	// Linia podkreślenia pod nagłówkami - biały kolor, pełna szerokość
+	// Linia podkreślenia pod nagłówkami - biały kolor
 	headerUnderlineStyle := lipgloss.NewStyle().
 		Foreground(lipgloss.Color("#FFFFFF"))
 	
@@ -143,16 +143,13 @@ func ShowTable(headers []string, rows [][]string) {
 		status := row[0]
 		file := row[1]
 		
-		// Wyrównaj wszystkie napisy z plikami - usuń spację przed filename
-		// Wszystkie pliki będą zaczynać się w tym samym miejscu
-		
 		rowContent := lipgloss.JoinHorizontal(
 			lipgloss.Top,
 			statusStyle.Render(FormatFileStatus(status, "")),
 			fileStyle.Render(file),
 		)
 		
-		// Podkreślenie pod każdą linią - szary kolor, pełna szerokość
+		// Podkreślenie pod każdą linią - szary kolor
 		rowUnderline := lipgloss.JoinHorizontal(
 			lipgloss.Top,
 			rowUnderlineStyle.Render("───────────────"),
@@ -177,6 +174,10 @@ func FormatFileStatus(status, filename string) string {
 		colorCode = "\033[33m" // Yellow/Orange
 	case "deleted":
 		colorCode = "\033[31m" // Red
+	case "staged":
+		colorCode = "\033[34m" // Blue
+	case "unstaged":
+		colorCode = "\033[37m" // Gray
 	default:
 		colorCode = "\033[37m" // White/Gray
 	}
