@@ -69,12 +69,11 @@ func ShowStatus() {
 		fmt.Printf("Remote: %s\n", ui.SubtitleStyle.Render(status.Remote))
 	}
 	
-	// Większy odstęp między branchem a listą
-	fmt.Println()
+	// Mniejszy odstęp między branchem a listą
 	fmt.Println()
 
 	if !status.HasChanges {
-		ui.ShowSuccess("Working directory is clean")
+		ui.ShowSuccess("All changes saved to repository")
 		return
 	}
 
