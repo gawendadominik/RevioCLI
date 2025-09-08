@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  revio-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: revio-dev
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock # For git operations
+    working_dir: /app
+    environment:
+      - GO111MODULE=on
+      - CGO_ENABLED=0
+    command: tail -f /dev/null # Keep container running
+    stdin_open: true
+    tty: true
+
+  revio-build:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    container_name: revio-build
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - GO111MODULE=on
+      - CGO_ENABLED=0
+    command: sh -c "go build -o revio ./cmd/main.go && cp revio /app/"

@@ -1,0 +1,29 @@
+FROM golang:1.22-alpine
+
+# Install git and other necessary tools
+RUN apk --no-cache add \
+    git \
+    make \
+    bash \
+    curl \
+    ca-certificates
+
+# Set working directory
+WORKDIR /app
+
+# Copy go mod file first for better caching
+COPY go.mod ./
+
+# Download dependencies
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Set environment variables
+ENV GO111MODULE=on
+ENV CGO_ENABLED=0
+ENV GOTOOLCHAIN=auto
+
+# Default command - keep container running
+CMD ["tail", "-f", "/dev/null"]
